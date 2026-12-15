@@ -1,0 +1,41 @@
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #87ceeb;
+  font-family: system-ui, sans-serif;
+}
+
+#hud {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+  z-index: 10;
+  max-width: 420px;
+  pointer-events: none;
+}
+
+#hud h1 {
+  margin: 0 0 6px 0;
+  font-size: 22px;
+}
+
+#hud p {
+  margin: 0;
+  font-size: 14px;
+}
+
+#crosshair {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  z-index: 10;
+  pointer-events: none;
+}

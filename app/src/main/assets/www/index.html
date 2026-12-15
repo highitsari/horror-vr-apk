@@ -1,13 +1,77 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-<title>Horror VR</title>
-<style>html,body{margin:0;height:100%;background:#000;color:#8a0000;font-family:sans-serif;display:flex;align-items:center;justify-content:center}</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عندما تدق الأجراس - GTag Fangame WebXR</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    #landing {
+      position: fixed; inset: 0; z-index: 10;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at center, #1a0000 0%, #000 75%);
+      color: #c40000; text-align: center; font-family: 'Traditional Arabic', 'Noto Naskh Arabic', serif;
+      direction: rtl; cursor: pointer;
+    }
+    #landing h1 {
+      font-size: clamp(48px, 9vw, 120px); margin: 0; letter-spacing: 2px;
+      text-shadow: 0 0 12px #f00, 0 0 30px #600, 3px 2px 0 #300;
+      animation: flicker 3s infinite; transform: skewX(-6deg);
+    }
+    #landing .sub {
+      font-size: clamp(20px, 3vw, 36px); color: #8a1a1a; margin-top: 12px;
+      text-shadow: 0 0 6px #900;
+    }
+    #landing .whisper {
+      margin-top: 28px; font-size: 22px; color: #5a0000; font-style: italic;
+      animation: pulse 6s infinite;
+    }
+    #landing .enter {
+      margin-top: 40px; font-family: monospace; direction: ltr; color: #aaa; font-size: 16px;
+    }
+    #landing .credit {
+      position: absolute; bottom: 16px; direction: ltr; font-family: monospace;
+      font-size: 12px; color: #444;
+    }
+    @keyframes flicker {
+      0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+      20%, 24%, 55% { opacity: 0.25; }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+    #landing.hidden { display: none; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
 </head>
 <body>
-<h1>Horror VR</h1>
-<script src="game.js"></script>
+  <div id="landing">
+    <h1>عندما تدق الأجراس</h1>
+    <div class="sub">لا تنظر خلفك</div>
+    <div class="whisper">همسات في الغابة... هل تسمعها؟</div>
+    <div class="enter">Click to enter</div>
+    <div class="credit">GTag Fangame · WebXR · Quest Browser</div>
+  </div>
+  <div id="hud">
+    <h1>GTag Fangame</h1>
+    <p id="hint">Desktop: click to play, WASD to move, mouse to look, Space to jump. VR: grip and push off surfaces to move.</p>
+  </div>
+  <div id="crosshair"></div>
+  <script>
+    document.getElementById('landing').addEventListener('click', function () {
+      this.classList.add('hidden');
+      var canvas = document.querySelector('canvas');
+      if (canvas) canvas.click();
+    });
+  </script>
+  <script type="module" src="game.js"></script>
 </body>
 </html>
